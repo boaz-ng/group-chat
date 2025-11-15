@@ -90,6 +90,48 @@ A real-time collaborative chat application where multiple users can interact wit
    - Enter different names for each user
    - Start chatting!
 
+### Accessing from Multiple Computers (Local Network)
+
+The app is now configured to work across your local network! Anyone on the same WiFi/network can access it.
+
+**On the host computer** (where the server is running):
+
+1. Find your local IP address:
+   ```bash
+   # On Linux/Mac:
+   hostname -I
+   # or
+   ifconfig | grep "inet "
+
+   # On Windows:
+   ipconfig
+   ```
+   Look for something like `192.168.1.x` or `10.0.0.x`
+
+2. Start the app as usual:
+   ```bash
+   npm run dev
+   ```
+
+3. Share your IP address with others. The app will show:
+   ```
+   ➜  Local:   http://localhost:5173/
+   ➜  Network: http://YOUR_IP:5173/
+   ```
+
+**On other computers** (same network):
+
+1. Open a browser and go to: `http://YOUR_IP:5173`
+   - Replace `YOUR_IP` with the host computer's IP address
+   - Example: `http://192.168.1.100:5173`
+
+2. Enter your name and start chatting!
+
+**Note**: Make sure:
+- Both computers are on the same WiFi/network
+- Your firewall allows connections on ports 3000 and 5173
+- The host computer keeps the app running
+
 ## Usage
 
 1. **Join the chat**:

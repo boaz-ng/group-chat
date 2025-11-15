@@ -24,7 +24,9 @@ function App() {
 
   useEffect(() => {
     // Connect to WebSocket server
-    const websocket = new WebSocket(`ws://localhost:3000`);
+    // Use current hostname so it works with localhost or IP address
+    const wsHost = window.location.hostname;
+    const websocket = new WebSocket(`ws://${wsHost}:3000`);
 
     websocket.onopen = () => {
       console.log('Connected to server');
